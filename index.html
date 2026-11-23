@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Contact Purdue@DC</title>
+  <script src="js/js-detect.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body class="public">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="wordmark" href="./" aria-label="Purdue at DC home">
+        <span class="wordmark__purdue">Purdue</span><span class="wordmark__at">@</span><span class="wordmark__dc">DC</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1" class="page">
+    <div class="form-shell">
+
+      <noscript>
+        <div class="card noscript-card">
+          <p><strong>This form needs JavaScript.</strong> Please turn on JavaScript in your browser to continue.</p>
+        </div>
+      </noscript>
+
+      <!-- Step indicator. intake-form.js keeps it in sync. -->
+      <nav class="progress" aria-label="Form progress">
+        <p class="visually-hidden" id="progress-status" aria-live="polite">Step 1 of 3</p>
+        <ol class="progress__list">
+          <li class="progress__step is-current" data-progress-step="1" aria-current="step">
+            <span class="progress__marker" aria-hidden="true"><span class="progress__num">1</span><svg class="progress__check" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="progress__label"><span class="visually-hidden">Step 1: </span>Affiliation<span class="visually-hidden progress__state"> (current)</span></span>
+          </li>
+          <li class="progress__step" data-progress-step="2">
+            <span class="progress__marker" aria-hidden="true"><span class="progress__num">2</span><svg class="progress__check" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="progress__label"><span class="visually-hidden">Step 2: </span>Contact &amp; inquiry<span class="visually-hidden progress__state"></span></span>
+          </li>
+          <li class="progress__step" data-progress-step="3">
+            <span class="progress__marker" aria-hidden="true"><span class="progress__num">3</span><svg class="progress__check" viewBox="0 0 16 16" width="14" height="14"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <span class="progress__label"><span class="visually-hidden">Step 3: </span>Confirmation<span class="visually-hidden progress__state"></span></span>
+          </li>
+        </ol>
+      </nav>
+
+      <form class="card intake-form" id="intake-form" novalidate hidden>
+
+        <!-- Error summary: filled in and focused when validation fails. -->
+        <div class="error-summary" id="error-summary" role="alert" tabindex="-1" aria-labelledby="error-summary-title" hidden>
+          <h2 class="error-summary__title" id="error-summary-title"></h2>
+          <ul class="error-summary__list"></ul>
+        </div>
+
+        <!-- ============================================================ Step 1 -->
+        <section class="step" id="step-1" data-step="1" aria-labelledby="step-1-title">
+          <h1 class="step__title" id="step-1-title" tabindex="-1">Welcome to Purdue@DC!</h1>
+          <div class="intro">
+            <p>This form connects you with the Purdue@DC team, whether you are already part of Purdue, or reaching out from outside the university. We use this information to route your request to the right people, coordinate engagements, and assist with compliance obligations.</p>
+            <p>Please answer a few quick questions so that we can route your submission to the appropriate individual(s).</p>
+          </div>
+
+          <fieldset class="field checkbox-group" id="affiliations-group" aria-describedby="affiliations-hint affiliations-error">
+            <legend class="field__label field__label--legend">
+              What best describes your affiliation with Purdue? <span class="req" aria-hidden="true">*</span><span class="visually-hidden">(required)</span>
+            </legend>
+            <p class="field__hint" id="affiliations-hint">Check all that apply.</p>
+            <p class="field-error" id="affiliations-error" hidden><span class="field-error__icon" aria-hidden="true">!</span><span class="field-error__text"></span></p>
+
+            <!-- Checkboxes are generated from PDC.AFFILIATIONS in js/common.js -->
+            <div class="checkbox-list" id="affiliation-list"></div>
+
+            <div class="conditional" id="other-wrap" hidden>
+              <div class="field">
+                <label class="field__label" for="affiliationOther">Please describe your affiliation <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" type="text" id="affiliationOther" name="affiliationOther" maxlength="200"
+                       aria-required="true" aria-describedby="affiliationOther-error">
+                <p class="field-error" id="affiliationOther-error" hidden><span class="field-error__icon" aria-hidden="true">!</span><span class="field-error__text"></span></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="actions actions--end">
+            <button type="button" class="btn btn--primary" data-next>Next <span aria-hidden="true">&rarr;</span></button>
+          </div>
+        </section>
+
+        <!-- ============================================================ Step 2 -->
+        <section class="step" id="step-2" data-step="2" aria-labelledby="step-2-title" hidden>
+          <h2 class="step__title" id="step-2-title" tabindex="-1">Please provide your contact information</h2>
+          <p class="required-note"><span class="req" aria-hidden="true">*</span> indicates a required field</p>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="field__label" for="firstName">First name <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="firstName" name="firstName" maxlength="100" autocomplete="given-name"
+                     aria-required="true" aria-describedby="firstName-error">
+              <p class="field-error" id="firstName-error" hidden><span class="field-error__icon" aria-hidden="true">!</span><span class="field-error__text"></span></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="lastName">Last name <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="lastName" name="lastName" maxlength="100" autocomplete="family-name"
+                     aria-required="true" aria-describedby="lastName-error">
+              <p class="field-error" id="lastName-error" hidden><span class="field-error__icon" aria-hidden="true">!</span><span class="field-error__text"></span></p>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="organization">Organization you are with (if any) <span class="optional">(optional)</span></label>
+            <input class="input" type="text" id="organization" name="organization" maxlength="200" autocomplete="organization">
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label class="field__label" for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <p class="field__hint" id="email-hint">For example, name@example.com</p>
+              <input class="input" type="email" id="email" name="email" maxlength="254" autocomplete="email"
+                     aria-required="true" aria-describedby="email-hint email-error">
+              <p class="field-error" id="email-error" hidden><span class="field-error__icon" aria-hidden="true">!</span><span class="field-error__text"></span></p>
+            </div>
+            <div class="field">
+              <label class="field__label" for="phone">Phone number <span class="optional">(optional)</span></label>
+              <p class="field__hint" id="phone-hint">Include country code if outside the U.S.</p>
+              <input class="input" type="tel" id="phone" name="phone" maxlength="40" autocomplete="tel"
+                     aria-describedby="phone-hint phone-error">
+              <p class="field-error" id="phone-error" hidden><span class="field-error__icon" aria-hidden="true">!</span><span class="field-error__text"></span></p>
+            </div>
+          </div>
+
+          <h2 class="section-title">How may we be of assistance?</h2>
+          <div class="field">
+            <label class="field__label" for="inquiry">Please describe the nature of your inquiry <span class="req" aria-hidden="true">*</span></label>
+            <textarea class="input textarea" id="inquiry" name="inquiry" rows="7" maxlength="2000"
+                      aria-required="true" aria-describedby="inquiry-count inquiry-error"></textarea>
+            <div class="field__meta">
+              <p class="field-error" id="inquiry-error" hidden><span class="field-error__icon" aria-hidden="true">!</span><span class="field-error__text"></span></p>
+              <p class="char-count" id="inquiry-count" data-max="2000"><span data-count>0</span> / 2000 characters</p>
+            </div>
+            <p class="visually-hidden" aria-live="polite" id="inquiry-count-live"></p>
+          </div>
+
+          <h2 class="section-title">Is there someone at Purdue to whom you would like us to direct this inquiry?</h2>
+          <div class="field">
+            <label class="field__label" for="purdueContact">Name of Purdue person, or other identifiers <span class="optional">(optional)</span></label>
+            <input class="input" type="text" id="purdueContact" name="purdueContact" maxlength="200">
+          </div>
+
+          <!-- Honeypot: hidden from people and screen readers; spam bots tend to fill it in. -->
+          <div class="hp" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <p class="privacy-note">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M8 1l5.5 2v4.2c0 3.4-2.3 6.3-5.5 7.3-3.2-1-5.5-3.9-5.5-7.3V3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            <span>Your information is used only to route and respond to your inquiry.</span>
+          </p>
+
+          <div class="actions actions--tight">
+            <button type="button" class="btn btn--secondary" data-back><span aria-hidden="true">&larr;</span> Back</button>
+            <button type="submit" class="btn btn--primary" data-submit>Submit</button>
+          </div>
+        </section>
+      </form>
+
+      <!-- ============================================================ Step 3 -->
+      <section class="card confirmation" id="step-3" aria-labelledby="step-3-title" hidden>
+        <div class="confirmation__icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="23" fill="currentColor"/><path d="M14 25l7 7 13-15" fill="none" stroke="#000" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h1 class="step__title" id="step-3-title" tabindex="-1">Submission received</h1>
+        <p class="confirmation__text">Thank you for your submission. Your inquiry has been successfully received and is currently under review. We will assess the details provided and follow up as appropriate. If additional information is required, a member of our team will be in contact.</p>
+        <p><button type="button" class="btn btn--secondary" data-restart>Submit another inquiry</button></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p><span class="wordmark wordmark--small" aria-hidden="true"><span class="wordmark__purdue">Purdue</span><span class="wordmark__at">@</span><span class="wordmark__dc">DC</span></span> Washington, D.C.</p>
+      <p class="site-footer__note">Proof-of-concept demo, not an official Purdue University service. Submissions are saved only in this browser.
+        <a href="admin.html">Admin</a></p>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/seed-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/intake-form.js"></script>
+</body>
+</html>

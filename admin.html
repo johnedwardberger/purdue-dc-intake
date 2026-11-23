@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Purdue@DC Admin</title>
+  <script src="js/js-detect.js"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body class="admin">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner wide">
+      <a class="wordmark" href="admin.html" aria-label="Purdue at DC admin home">
+        <span class="wordmark__purdue">Purdue</span><span class="wordmark__at">@</span><span class="wordmark__dc">DC</span>
+      </a>
+      <span class="header-tag">Intake Admin</span>
+      <div class="header-user" id="header-user" hidden>
+        <span class="header-user__name">Signed in as <strong id="header-username"></strong></span>
+        <button class="btn btn--ghost-dark btn--sm" type="button" id="logout-btn">Log out</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="demo-banner" role="note">
+    <div class="demo-banner__inner">
+      <span class="demo-badge">Demo</span>
+      <span><strong>Demo mode — data is stored only in this browser.</strong>
+        Each person who opens this page sees their own copy; nothing is sent to Purdue.</span>
+    </div>
+  </div>
+
+  <main id="main" tabindex="-1" class="page page--wide">
+    <!-- Status messages ("Note added", "Submission deleted", ...) -->
+    <div class="flash-stack" id="flash" role="status" aria-live="polite"></div>
+    <noscript><div class="card"><p><strong>The admin page needs JavaScript.</strong></p></div></noscript>
+
+    <!-- ========================================================= Login view -->
+    <section id="login-view" class="login-shell" hidden aria-labelledby="login-title">
+      <form class="card login-card" id="login-form" novalidate>
+        <h1 class="step__title" id="login-title" tabindex="-1">Admin sign in</h1>
+        <p class="muted">Sign in to review and route intake submissions.</p>
+        <div class="error-summary" role="alert" id="login-error" hidden>
+          <p class="error-summary__title">Incorrect username or password.</p>
+        </div>
+        <div class="field">
+          <label class="field__label" for="username">Username</label>
+          <input class="input" id="username" name="username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="password">Password</label>
+          <input class="input" id="password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn--primary btn--block" type="submit">Sign in</button>
+        <p class="demo-note"><strong>Demo only:</strong> sign in with <code>admin</code> / <code>demo123</code>.
+          This login is not secure. Production would use Purdue SSO.</p>
+      </form>
+    </section>
+
+    <!-- ========================================================== List view -->
+    <section id="list-view" hidden aria-labelledby="list-title">
+      <div class="page-head">
+        <h1 class="page-title" id="list-title" tabindex="-1">Submissions</h1>
+        <div class="toolbar">
+          <button class="btn btn--secondary btn--sm" type="button" id="export-btn">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14"><path d="M8 2v8m0 0l-3-3m3 3l3-3M3 13h10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="export-label">Export CSV</span>
+          </button>
+          <button class="btn btn--link btn--sm" type="button" id="reset-btn">Reset demo data</button>
+        </div>
+      </div>
+
+      <ul class="summary" id="summary" aria-label="Submission counts by status"></ul>
+
+      <form class="filters card" id="filters" role="search" aria-label="Filter submissions">
+        <div class="filters__field filters__field--search">
+          <label for="f-q">Search</label>
+          <input class="input" type="search" id="f-q" name="q" placeholder="Name, email, or organization" autocomplete="off">
+        </div>
+        <div class="filters__field">
+          <label for="f-status">Status</label>
+          <select class="input" id="f-status" name="status"><option value="">All statuses</option></select>
+        </div>
+        <div class="filters__field">
+          <label for="f-affiliation">Affiliation</label>
+          <select class="input" id="f-affiliation" name="affiliation"><option value="">All affiliations</option></select>
+        </div>
+        <div class="filters__field">
+          <label for="f-from">From</label>
+          <input class="input" type="date" id="f-from" name="from">
+        </div>
+        <div class="filters__field">
+          <label for="f-to">To</label>
+          <input class="input" type="date" id="f-to" name="to">
+        </div>
+        <div class="filters__actions">
+          <button class="btn btn--secondary btn--sm" type="reset" id="clear-filters">Clear filters</button>
+        </div>
+      </form>
+
+      <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
+      <div id="table-container"></div>
+    </section>
+
+    <!-- ======================================================== Detail view -->
+    <section id="detail-view" hidden aria-labelledby="detail-title"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner wide">
+      <p>Purdue@DC intake: proof-of-concept admin. Demo login only.</p>
+      <p><a href="./">Go to the public form</a></p>
+    </div>
+  </footer>
+
+  <!-- Reusable confirmation modal (delete, reset demo data). -->
+  <dialog class="dialog" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-message">
+    <div class="dialog__inner">
+      <h2 class="dialog__title" id="confirm-title"></h2>
+      <p id="confirm-message"></p>
+      <div class="actions actions--end">
+        <button class="btn btn--secondary" type="button" data-dialog-cancel>Cancel</button>
+        <button class="btn btn--danger" type="button" data-dialog-confirm></button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/common.js"></script>
+  <script src="js/seed-data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
