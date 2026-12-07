@@ -1,5 +1,6 @@
 /*
- * storage.js: ALL data storage for the app lives in this file.
+ * storage.js: ALL data storage for the app lives in this file
+ * (submissions and routing rules).
  *
  * Submissions are saved in the browser's localStorage, so each visitor
  * (and each browser) has its own private copy of the data. Nothing is sent
@@ -12,6 +13,7 @@
  *     update:  (id, changes) => fetch(`/api/submissions/${id}`, { method: "PATCH", ... })
  *
  * They already return Promises, so nothing else in the app needs to change.
+ * The routing-rule functions (getRules, saveRule, removeRule) work the same way.
  *
  * Every localStorage call is wrapped in try/catch. If storage is blocked
  * (some private-browsing modes), the app keeps working with an in-memory
@@ -20,7 +22,10 @@
 (function (PDC) {
   "use strict";
 
-  var DATA_KEY = "purdue-dc-intake:submissions:v1";
+  // v2: submissions gained agency details. Older demo data (v1) is replaced.
+  var DATA_KEY = "purdue-dc-intake:submissions:v2";
+  var RULES_KEY = "purdue-dc-intake:routing-rules:v1";
+  var OLD_KEYS = ["purdue-dc-intake:submissions:v1"];
 
   // ------------------------------------------------------------------
   // Low-level safe wrappers around localStorage / sessionStorage
@@ -75,17 +80,33 @@
 
   function clone(value) { return JSON.parse(JSON.stringify(value)); }
 
-  /** Read all records, seeding demo data the very first time. */
-  function readAll() {
-    var data = local.get(DATA_KEY);
-    if (!Array.isArray(data)) {
-      data = PDC.seedData.build(newId);
-      local.set(DATA_KEY, data);
-    }
-    return data;
+  /** Load fresh demo submissions and routing rules. */
+  function seedEverything() {
+    var rules = PDC.seedData.buildRules(newId);
+    local.set(RULES_KEY, rules);
+    local.set(DATA_KEY, PDC.seedData.build(newId, rules));
   }
 
+  /**
+   * Everything waits for the agency list (js/data/agencies.json), which the
+   * demo data and routing need. Seeds demo data the very first time.
+   */
+  var readyPromise = null;
+  function ready() {
+    if (!readyPromise) {
+      readyPromise = PDC.agencies.load().then(function () {
+        OLD_KEYS.forEach(function (k) { local.remove(k); });
+        if (!Array.isArray(local.get(DATA_KEY)) || !Array.isArray(local.get(RULES_KEY))) seedEverything();
+      });
+      readyPromise.catch(function () { readyPromise = null; });
+    }
+    return readyPromise;
+  }
+
+  function readAll() { return local.get(DATA_KEY) || []; }
   function writeAll(list) { local.set(DATA_KEY, list); }
+  function readRules() { return local.get(RULES_KEY) || []; }
+  function writeRules(list) { local.set(RULES_KEY, list); }
 
   function byNewest(a, b) { return a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0; }
 
@@ -95,17 +116,26 @@
 
   /** All submissions, newest first. */
   function getAll() {
-    return Promise.resolve(clone(readAll()).sort(byNewest));
+    return ready().then(function () { return clone(readAll()).sort(byNewest); });
   }
 
   /** One submission, or null if it doesn't exist. */
   function getById(id) {
-    var found = readAll().filter(function (s) { return s.id === id; })[0];
-    return Promise.resolve(found ? clone(found) : null);
+    return ready().then(function () {
+      var found = readAll().filter(function (s) { return s.id === id; })[0];
+      return found ? clone(found) : null;
+    });
   }
 
-  /** Save a new submission from the public form. Returns the saved record. */
+  /**
+   * Save a new submission from the public form. It is assigned automatically
+   * using the routing rules (most specific match wins). Returns the record.
+   */
   function add(fields) {
+    return ready().then(function () { return addNow(fields); });
+  }
+
+  function addNow(fields) {
     var list = readAll();
     var ts = nowIso();
     var record = {
@@ -121,13 +151,34 @@
       affiliationOther: fields.affiliationOther || "",
       inquiry: fields.inquiry || "",
       purdueContact: fields.purdueContact || "",
+      agency: PDC.agencies.withLabels(fields.agency || { orgType: "none" }),
       status: "New",
       assignedTo: "",
+      routedBy: null,
       notes: []
     };
+    applyRouting(record, readRules(), ts, newId);
     list.push(record);
     writeAll(list);
-    return Promise.resolve(clone(record));
+    return clone(record);
+  }
+
+  /** Set assignedTo from the routing rules and log it. Shared with seed-data.js. */
+  function applyRouting(record, rules, ts, makeId) {
+    var rule = PDC.routing.match(record.agency, rules);
+    record.assignedTo = rule ? rule.ownerName : PDC.routing.UNROUTED;
+    record.routedBy = rule
+      ? { ruleId: rule.id, rule: PDC.routing.describe(rule), ownerName: rule.ownerName, ownerEmail: rule.ownerEmail }
+      : null;
+    record.notes.push({
+      id: makeId("n_"),
+      createdAt: ts,
+      author: "Routing",
+      body: rule
+        ? "Auto-assigned via routing rule: " + PDC.routing.describe(rule) + " \u2192 " + rule.ownerName + " (" + rule.ownerEmail + ")."
+        : "No routing rule matched, so this submission is Unrouted.",
+      kind: "activity"
+    });
   }
 
   /**
@@ -136,9 +187,13 @@
    * Returns the updated record, or null if not found.
    */
   function update(id, changes) {
+    return ready().then(function () { return updateNow(id, changes); });
+  }
+
+  function updateNow(id, changes) {
     var list = readAll();
     var record = list.filter(function (s) { return s.id === id; })[0];
-    if (!record) return Promise.resolve(null);
+    if (!record) return null;
     var ts = nowIso();
     if (changes.status !== undefined) record.status = changes.status;
     if (changes.assignedTo !== undefined) record.assignedTo = changes.assignedTo;
@@ -153,21 +208,58 @@
     }
     record.updatedAt = ts;
     writeAll(list);
-    return Promise.resolve(clone(record));
+    return clone(record);
   }
 
   /** Delete a submission. Returns true if something was deleted. */
   function remove(id) {
-    var list = readAll();
-    var kept = list.filter(function (s) { return s.id !== id; });
-    writeAll(kept);
-    return Promise.resolve(kept.length !== list.length);
+    return ready().then(function () {
+      var list = readAll();
+      var kept = list.filter(function (s) { return s.id !== id; });
+      writeAll(kept);
+      return kept.length !== list.length;
+    });
   }
 
-  /** Replace everything with fresh demo data. */
+  /** Replace submissions AND routing rules with fresh demo data. */
   function reset() {
-    writeAll(PDC.seedData.build(newId));
-    return Promise.resolve(true);
+    return ready().then(function () { seedEverything(); return true; });
+  }
+
+  // ------------------------------------------------------------------
+  // Routing rules API
+  // ------------------------------------------------------------------
+
+  /** All routing rules, most specific first. */
+  function getRules() {
+    return ready().then(function () { return PDC.routing.sort(clone(readRules())); });
+  }
+
+  /** Add a rule (no id) or replace an existing one (with id). Returns the saved rule. */
+  function saveRule(rule) {
+    return ready().then(function () {
+      var rules = readRules();
+      var saved = {
+        id: rule.id || newId("r_"),
+        level: rule.level,
+        target: rule.level === "default" ? "" : rule.target,
+        ownerName: rule.ownerName,
+        ownerEmail: rule.ownerEmail
+      };
+      var i = rules.map(function (r) { return r.id; }).indexOf(saved.id);
+      if (i === -1) rules.push(saved); else rules[i] = saved;
+      writeRules(rules);
+      return clone(saved);
+    });
+  }
+
+  function removeRule(id) {
+    return ready().then(function () {
+      var rules = readRules();
+      var kept = rules.filter(function (r) { return r.id !== id; });
+      writeRules(kept);
+      return kept.length !== rules.length;
+    });
   }
 
   PDC.storage = {
@@ -177,8 +269,13 @@
     update: update,
     remove: remove,
     reset: reset,
+    getRules: getRules,
+    saveRule: saveRule,
+    removeRule: removeRule,
+    ready: ready,
+    applyRouting: applyRouting,
     /** false when the browser blocks storage and data won't survive a reload */
-    isPersistent: function () { readAll(); return local.isPersistent(); },
+    isPersistent: function () { local.get(DATA_KEY); return local.isPersistent(); },
     session: session
   };
 })(window.PDC = window.PDC || {});

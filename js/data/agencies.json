@@ -1,0 +1,3310 @@
+{
+  "lastReviewed": "2026-12-07",
+  "_howToEdit": [
+    "This file holds every list used by the 'Your agency' step of the form.",
+    "Each entry needs an 'id' (short, unique, never reused) and a 'name' (the official name shown to people).",
+    "Optional: 'abbreviation', 'aliases' (other names people might type; search uses them), 'parent' (the id of the department an entry belongs to), 'source' (where the name was confirmed).",
+    "Federal entries without a 'parent' are departments or independent agencies. Entries with a 'parent' appear as sub-agencies after that department is chosen.",
+    "Don't change or reuse an existing id: saved submissions and routing rules refer to it. To retire an entry, delete it; old submissions keep their saved name.",
+    "Check the file is still valid JSON after editing (for example, paste it into jsonlint.com). Update 'lastReviewed' when you review the lists."
+  ],
+  "_sources": [
+    "Federal names were checked against USA.gov's A-Z index of federal agencies (https://www.usa.gov/agency-index) and the Federal Register agencies list (https://www.federalregister.gov/api/v1/agencies), both retrieved 2026-12-07.",
+    "Agencies the Federal Register still lists but USA.gov no longer does (for example the U.S. Agency for International Development) were left out."
+  ],
+  "federal": [
+    {
+      "id": "usda",
+      "name": "Department of Agriculture",
+      "abbreviation": "USDA",
+      "aliases": [
+        "Agriculture Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-ams",
+      "name": "Agricultural Marketing Service",
+      "abbreviation": "AMS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-ars",
+      "name": "Agricultural Research Service",
+      "abbreviation": "ARS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-aphis",
+      "name": "Animal and Plant Health Inspection Service",
+      "abbreviation": "APHIS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-ers",
+      "name": "Economic Research Service",
+      "abbreviation": "ERS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-fsa",
+      "name": "Farm Service Agency",
+      "abbreviation": "FSA",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-fns",
+      "name": "Food and Nutrition Service",
+      "abbreviation": "FNS",
+      "parent": "usda",
+      "source": "federalregister.gov"
+    },
+    {
+      "id": "usda-fsis",
+      "name": "Food Safety and Inspection Service",
+      "abbreviation": "FSIS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-fas",
+      "name": "Foreign Agricultural Service",
+      "abbreviation": "FAS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-fs",
+      "name": "Forest Service",
+      "abbreviation": "USFS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-nal",
+      "name": "National Agricultural Library",
+      "abbreviation": "NAL",
+      "parent": "usda",
+      "aliases": [
+        "Agriculture Library"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-nass",
+      "name": "National Agricultural Statistics Service",
+      "abbreviation": "NASS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-nifa",
+      "name": "National Institute of Food and Agriculture",
+      "abbreviation": "NIFA",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-nrcs",
+      "name": "Natural Resources Conservation Service",
+      "abbreviation": "NRCS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-rma",
+      "name": "Risk Management Agency",
+      "abbreviation": "RMA",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-rd",
+      "name": "Rural Development",
+      "abbreviation": "RD",
+      "parent": "usda",
+      "source": "usa.gov"
+    },
+    {
+      "id": "usda-rbcs",
+      "name": "Rural Business-Cooperative Service",
+      "abbreviation": "RBCS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-rhs",
+      "name": "Rural Housing Service",
+      "abbreviation": "RHS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usda-rus",
+      "name": "Rural Utilities Service",
+      "abbreviation": "RUS",
+      "parent": "usda",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc",
+      "name": "Department of Commerce",
+      "abbreviation": "DOC",
+      "aliases": [
+        "Commerce Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc-bea",
+      "name": "Bureau of Economic Analysis",
+      "abbreviation": "BEA",
+      "parent": "doc",
+      "aliases": [
+        "Economic Analysis, Bureau of"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "doc-bis",
+      "name": "Bureau of Industry and Security",
+      "abbreviation": "BIS",
+      "parent": "doc",
+      "aliases": [
+        "Industry and Security Bureau"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc-census",
+      "name": "U.S. Census Bureau",
+      "parent": "doc",
+      "aliases": [
+        "Census Bureau",
+        "Bureau of the Census"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc-eda",
+      "name": "Economic Development Administration",
+      "abbreviation": "EDA",
+      "parent": "doc",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc-ita",
+      "name": "International Trade Administration",
+      "abbreviation": "ITA",
+      "parent": "doc",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc-mbda",
+      "name": "Minority Business Development Agency",
+      "abbreviation": "MBDA",
+      "parent": "doc",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc-nist",
+      "name": "National Institute of Standards and Technology",
+      "abbreviation": "NIST",
+      "parent": "doc",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc-noaa",
+      "name": "National Oceanic and Atmospheric Administration",
+      "abbreviation": "NOAA",
+      "parent": "doc",
+      "aliases": [
+        "National Weather Service",
+        "NOAA Fisheries"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc-ntis",
+      "name": "National Technical Information Service",
+      "abbreviation": "NTIS",
+      "parent": "doc",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc-ntia",
+      "name": "National Telecommunications and Information Administration",
+      "abbreviation": "NTIA",
+      "parent": "doc",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doc-uspto",
+      "name": "U.S. Patent and Trademark Office",
+      "abbreviation": "USPTO",
+      "parent": "doc",
+      "aliases": [
+        "Patent and Trademark Office"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod",
+      "name": "Department of Defense",
+      "abbreviation": "DOD",
+      "aliases": [
+        "Defense Department",
+        "Department of War",
+        "Pentagon"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-af",
+      "name": "Department of the Air Force",
+      "abbreviation": "USAF",
+      "parent": "dod",
+      "aliases": [
+        "U.S. Air Force",
+        "Air Force",
+        "Air Force Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-army",
+      "name": "Department of the Army",
+      "parent": "dod",
+      "aliases": [
+        "U.S. Army",
+        "Army",
+        "Army Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-navy",
+      "name": "Department of the Navy",
+      "abbreviation": "USN",
+      "parent": "dod",
+      "aliases": [
+        "U.S. Navy",
+        "Navy",
+        "Navy Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-usmc",
+      "name": "U.S. Marine Corps",
+      "abbreviation": "USMC",
+      "parent": "dod",
+      "aliases": [
+        "Marine Corps"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-usace",
+      "name": "U.S. Army Corps of Engineers",
+      "abbreviation": "USACE",
+      "parent": "dod",
+      "aliases": [
+        "Army Corps of Engineers",
+        "Corps of Engineers",
+        "Engineers Corps"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-darpa",
+      "name": "Defense Advanced Research Projects Agency",
+      "abbreviation": "DARPA",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-dcaa",
+      "name": "Defense Contract Audit Agency",
+      "abbreviation": "DCAA",
+      "parent": "dod",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-dcma",
+      "name": "Defense Contract Management Agency",
+      "abbreviation": "DCMA",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-dcsa",
+      "name": "Defense Counterintelligence and Security Agency",
+      "abbreviation": "DCSA",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-dha",
+      "name": "Defense Health Agency",
+      "abbreviation": "DHA",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-disa",
+      "name": "Defense Information Systems Agency",
+      "abbreviation": "DISA",
+      "parent": "dod",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-dia",
+      "name": "Defense Intelligence Agency",
+      "abbreviation": "DIA",
+      "parent": "dod",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-dla",
+      "name": "Defense Logistics Agency",
+      "abbreviation": "DLA",
+      "parent": "dod",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-dsca",
+      "name": "Defense Security Cooperation Agency",
+      "abbreviation": "DSCA",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-dtic",
+      "name": "Defense Technical Information Center",
+      "abbreviation": "DTIC",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-dtra",
+      "name": "Defense Threat Reduction Agency",
+      "abbreviation": "DTRA",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-jcs",
+      "name": "Joint Chiefs of Staff",
+      "abbreviation": "JCS",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-mda",
+      "name": "Missile Defense Agency",
+      "abbreviation": "MDA",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-ndu",
+      "name": "National Defense University",
+      "abbreviation": "NDU",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-nga",
+      "name": "National Geospatial-Intelligence Agency",
+      "abbreviation": "NGA",
+      "parent": "dod",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-ng",
+      "name": "National Guard",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-nro",
+      "name": "National Reconnaissance Office",
+      "abbreviation": "NRO",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dod-nsa",
+      "name": "National Security Agency",
+      "abbreviation": "NSA",
+      "parent": "dod",
+      "aliases": [
+        "National Security Agency/Central Security Service"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-usu",
+      "name": "Uniformed Services University of the Health Sciences",
+      "abbreviation": "USU",
+      "parent": "dod",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dod-whs",
+      "name": "Washington Headquarters Services",
+      "abbreviation": "WHS",
+      "parent": "dod",
+      "source": "usa.gov"
+    },
+    {
+      "id": "ed",
+      "name": "Department of Education",
+      "abbreviation": "ED",
+      "aliases": [
+        "Education Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "ed-ies",
+      "name": "Institute of Education Sciences",
+      "abbreviation": "IES",
+      "parent": "ed",
+      "source": "usa.gov"
+    },
+    {
+      "id": "ed-nagb",
+      "name": "National Assessment Governing Board",
+      "abbreviation": "NAGB",
+      "parent": "ed",
+      "source": "federalregister.gov"
+    },
+    {
+      "id": "ed-ocr",
+      "name": "Office for Civil Rights, Department of Education",
+      "abbreviation": "OCR",
+      "parent": "ed",
+      "aliases": [
+        "Civil Rights, Department of Education Office of"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "ed-octae",
+      "name": "Office of Career, Technical, and Adult Education",
+      "abbreviation": "OCTAE",
+      "parent": "ed",
+      "source": "usa.gov"
+    },
+    {
+      "id": "ed-oela",
+      "name": "Office of English Language Acquisition",
+      "abbreviation": "OELA",
+      "parent": "ed",
+      "source": "usa.gov"
+    },
+    {
+      "id": "ed-oese",
+      "name": "Office of Elementary and Secondary Education",
+      "abbreviation": "OESE",
+      "parent": "ed",
+      "source": "usa.gov"
+    },
+    {
+      "id": "ed-ope",
+      "name": "Office of Postsecondary Education",
+      "abbreviation": "OPE",
+      "parent": "ed",
+      "source": "usa.gov"
+    },
+    {
+      "id": "ed-osers",
+      "name": "Office of Special Education and Rehabilitative Services",
+      "abbreviation": "OSERS",
+      "parent": "ed",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doe",
+      "name": "Department of Energy",
+      "abbreviation": "DOE",
+      "aliases": [
+        "Energy Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doe-arpa-e",
+      "name": "Advanced Research Projects Agency-Energy",
+      "abbreviation": "ARPA-E",
+      "parent": "doe",
+      "source": "https://arpa-e.energy.gov (not in the USA.gov or Federal Register lists as of the review date)"
+    },
+    {
+      "id": "doe-sc",
+      "name": "Office of Science",
+      "abbreviation": "SC",
+      "parent": "doe",
+      "aliases": [
+        "Department of Energy's Office of Science"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "doe-eia",
+      "name": "Energy Information Administration",
+      "abbreviation": "EIA",
+      "parent": "doe",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doe-ferc",
+      "name": "Federal Energy Regulatory Commission",
+      "abbreviation": "FERC",
+      "parent": "doe",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doe-nnsa",
+      "name": "National Nuclear Security Administration",
+      "abbreviation": "NNSA",
+      "parent": "doe",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doe-labs",
+      "name": "National Laboratories",
+      "parent": "doe",
+      "aliases": [
+        "DOE national labs"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "doe-ornl",
+      "name": "Oak Ridge National Laboratory",
+      "abbreviation": "ORNL",
+      "parent": "doe",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doe-cmei",
+      "name": "Office of Critical Minerals and Energy Innovation",
+      "abbreviation": "CMEI",
+      "parent": "doe",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doe-em",
+      "name": "Office of Environmental Management",
+      "abbreviation": "EM",
+      "parent": "doe",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doe-fecm",
+      "name": "Office of Fossil Energy and Carbon Management",
+      "abbreviation": "FECM",
+      "parent": "doe",
+      "aliases": [
+        "Fossil Energy"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "doe-ne",
+      "name": "Office of Nuclear Energy",
+      "abbreviation": "NE",
+      "parent": "doe",
+      "aliases": [
+        "Nuclear Energy, Office of"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "doe-osti",
+      "name": "Office of Scientific and Technical Information",
+      "abbreviation": "OSTI",
+      "parent": "doe",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doe-bpa",
+      "name": "Bonneville Power Administration",
+      "abbreviation": "BPA",
+      "parent": "doe",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doe-sepa",
+      "name": "Southeastern Power Administration",
+      "abbreviation": "SEPA",
+      "parent": "doe",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doe-swpa",
+      "name": "Southwestern Power Administration",
+      "abbreviation": "SWPA",
+      "parent": "doe",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doe-wapa",
+      "name": "Western Area Power Administration",
+      "abbreviation": "WAPA",
+      "parent": "doe",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs",
+      "name": "Department of Health and Human Services",
+      "abbreviation": "HHS",
+      "aliases": [
+        "Health and Human Services Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs-acf",
+      "name": "Administration for Children and Families",
+      "abbreviation": "ACF",
+      "parent": "hhs",
+      "source": "usa.gov"
+    },
+    {
+      "id": "hhs-acl",
+      "name": "Administration for Community Living",
+      "abbreviation": "ACL",
+      "parent": "hhs",
+      "source": "usa.gov"
+    },
+    {
+      "id": "hhs-aspr",
+      "name": "Administration for Strategic Preparedness and Response",
+      "abbreviation": "ASPR",
+      "parent": "hhs",
+      "aliases": [
+        "Strategic Preparedness and Response Administration"
+      ],
+      "source": "federalregister.gov"
+    },
+    {
+      "id": "hhs-ahrq",
+      "name": "Agency for Healthcare Research and Quality",
+      "abbreviation": "AHRQ",
+      "parent": "hhs",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs-atsdr",
+      "name": "Agency for Toxic Substances and Disease Registry",
+      "abbreviation": "ATSDR",
+      "parent": "hhs",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs-cdc",
+      "name": "Centers for Disease Control and Prevention",
+      "abbreviation": "CDC",
+      "parent": "hhs",
+      "aliases": [
+        "NIOSH"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs-cms",
+      "name": "Centers for Medicare & Medicaid Services",
+      "abbreviation": "CMS",
+      "parent": "hhs",
+      "aliases": [
+        "Centers for Medicare and Medicaid Services",
+        "Medicare",
+        "Medicaid"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs-fda",
+      "name": "Food and Drug Administration",
+      "abbreviation": "FDA",
+      "parent": "hhs",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs-hrsa",
+      "name": "Health Resources and Services Administration",
+      "abbreviation": "HRSA",
+      "parent": "hhs",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs-ihs",
+      "name": "Indian Health Service",
+      "abbreviation": "IHS",
+      "parent": "hhs",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs-nih",
+      "name": "National Institutes of Health",
+      "abbreviation": "NIH",
+      "parent": "hhs",
+      "aliases": [
+        "National Cancer Institute",
+        "National Library of Medicine"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs-samhsa",
+      "name": "Substance Abuse and Mental Health Services Administration",
+      "abbreviation": "SAMHSA",
+      "parent": "hhs",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hhs-omh",
+      "name": "Office of Minority Health",
+      "abbreviation": "OMH",
+      "parent": "hhs",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dhs",
+      "name": "Department of Homeland Security",
+      "abbreviation": "DHS",
+      "aliases": [
+        "Homeland Security Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dhs-cisa",
+      "name": "Cybersecurity and Infrastructure Security Agency",
+      "abbreviation": "CISA",
+      "parent": "dhs",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dhs-cbp",
+      "name": "U.S. Customs and Border Protection",
+      "abbreviation": "CBP",
+      "parent": "dhs",
+      "aliases": [
+        "Customs and Border Protection"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dhs-fema",
+      "name": "Federal Emergency Management Agency",
+      "abbreviation": "FEMA",
+      "parent": "dhs",
+      "aliases": [
+        "U.S. Fire Administration"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dhs-fletc",
+      "name": "Federal Law Enforcement Training Centers",
+      "abbreviation": "FLETC",
+      "parent": "dhs",
+      "aliases": [
+        "Federal Law Enforcement Training Center"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dhs-fps",
+      "name": "Federal Protective Service",
+      "abbreviation": "FPS",
+      "parent": "dhs",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dhs-ice",
+      "name": "U.S. Immigration and Customs Enforcement",
+      "abbreviation": "ICE",
+      "parent": "dhs",
+      "aliases": [
+        "Immigration and Customs Enforcement"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dhs-tsa",
+      "name": "Transportation Security Administration",
+      "abbreviation": "TSA",
+      "parent": "dhs",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dhs-uscis",
+      "name": "U.S. Citizenship and Immigration Services",
+      "abbreviation": "USCIS",
+      "parent": "dhs",
+      "aliases": [
+        "Citizenship and Immigration Services"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dhs-uscg",
+      "name": "U.S. Coast Guard",
+      "abbreviation": "USCG",
+      "parent": "dhs",
+      "aliases": [
+        "Coast Guard"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dhs-usss",
+      "name": "U.S. Secret Service",
+      "abbreviation": "USSS",
+      "parent": "dhs",
+      "aliases": [
+        "Secret Service"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hud",
+      "name": "Department of Housing and Urban Development",
+      "abbreviation": "HUD",
+      "aliases": [
+        "Housing and Urban Development Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hud-fha",
+      "name": "Federal Housing Administration",
+      "abbreviation": "FHA",
+      "parent": "hud",
+      "source": "usa.gov"
+    },
+    {
+      "id": "hud-ginnie",
+      "name": "Government National Mortgage Association",
+      "abbreviation": "Ginnie Mae",
+      "parent": "hud",
+      "aliases": [
+        "Ginnie Mae"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "hud-cpd",
+      "name": "Office of Community Planning and Development",
+      "abbreviation": "CPD",
+      "parent": "hud",
+      "source": "usa.gov"
+    },
+    {
+      "id": "hud-fheo",
+      "name": "Office of Fair Housing and Equal Opportunity",
+      "abbreviation": "FHEO",
+      "parent": "hud",
+      "source": "usa.gov"
+    },
+    {
+      "id": "hud-olhchh",
+      "name": "Office of Lead Hazard Control and Healthy Homes",
+      "abbreviation": "OLHCHH",
+      "parent": "hud",
+      "source": "usa.gov"
+    },
+    {
+      "id": "hud-pdr",
+      "name": "Office of Policy Development and Research",
+      "abbreviation": "PD&R",
+      "parent": "hud",
+      "source": "usa.gov"
+    },
+    {
+      "id": "hud-pih",
+      "name": "Office of Public and Indian Housing",
+      "abbreviation": "PIH",
+      "parent": "hud",
+      "aliases": [
+        "Public and Indian Housing"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "doi",
+      "name": "Department of the Interior",
+      "abbreviation": "DOI",
+      "aliases": [
+        "Interior Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doi-bia",
+      "name": "Bureau of Indian Affairs",
+      "abbreviation": "BIA",
+      "parent": "doi",
+      "aliases": [
+        "Indian Affairs Bureau"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doi-blm",
+      "name": "Bureau of Land Management",
+      "abbreviation": "BLM",
+      "parent": "doi",
+      "aliases": [
+        "Land Management Bureau"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doi-boem",
+      "name": "Bureau of Ocean Energy Management",
+      "abbreviation": "BOEM",
+      "parent": "doi",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doi-bsee",
+      "name": "Bureau of Safety and Environmental Enforcement",
+      "abbreviation": "BSEE",
+      "parent": "doi",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doi-bor",
+      "name": "Bureau of Reclamation",
+      "parent": "doi",
+      "aliases": [
+        "Reclamation Bureau"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doi-fws",
+      "name": "U.S. Fish and Wildlife Service",
+      "abbreviation": "FWS",
+      "parent": "doi",
+      "aliases": [
+        "Fish and Wildlife Service"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doi-nigc",
+      "name": "National Indian Gaming Commission",
+      "abbreviation": "NIGC",
+      "parent": "doi",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doi-nps",
+      "name": "National Park Service",
+      "abbreviation": "NPS",
+      "parent": "doi",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doi-onrr",
+      "name": "Office of Natural Resources Revenue",
+      "abbreviation": "ONRR",
+      "parent": "doi",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doi-osmre",
+      "name": "Office of Surface Mining Reclamation and Enforcement",
+      "abbreviation": "OSMRE",
+      "parent": "doi",
+      "aliases": [
+        "Office of Surface Mining, Reclamation and Enforcement"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "doi-usgs",
+      "name": "U.S. Geological Survey",
+      "abbreviation": "USGS",
+      "parent": "doi",
+      "aliases": [
+        "Geological Survey"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doj",
+      "name": "Department of Justice",
+      "abbreviation": "DOJ",
+      "aliases": [
+        "Justice Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doj-antitrust",
+      "name": "Antitrust Division",
+      "parent": "doj",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doj-atf",
+      "name": "Bureau of Alcohol, Tobacco, Firearms and Explosives",
+      "abbreviation": "ATF",
+      "parent": "doj",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doj-bjs",
+      "name": "Bureau of Justice Statistics",
+      "abbreviation": "BJS",
+      "parent": "doj",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doj-crt",
+      "name": "Civil Rights Division",
+      "parent": "doj",
+      "aliases": [
+        "Civil Rights Division, Department of Justice"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "doj-cops",
+      "name": "Community Oriented Policing Services",
+      "abbreviation": "COPS",
+      "parent": "doj",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doj-dea",
+      "name": "Drug Enforcement Administration",
+      "abbreviation": "DEA",
+      "parent": "doj",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doj-eoir",
+      "name": "Executive Office for Immigration Review",
+      "abbreviation": "EOIR",
+      "parent": "doj",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doj-fbi",
+      "name": "Federal Bureau of Investigation",
+      "abbreviation": "FBI",
+      "parent": "doj",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doj-bop",
+      "name": "Federal Bureau of Prisons",
+      "abbreviation": "BOP",
+      "parent": "doj",
+      "aliases": [
+        "Bureau of Prisons"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "doj-nij",
+      "name": "National Institute of Justice",
+      "abbreviation": "NIJ",
+      "parent": "doj",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doj-ojp",
+      "name": "Office of Justice Programs",
+      "abbreviation": "OJP",
+      "parent": "doj",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doj-ovw",
+      "name": "Office on Violence Against Women",
+      "abbreviation": "OVW",
+      "parent": "doj",
+      "source": "usa.gov"
+    },
+    {
+      "id": "doj-usms",
+      "name": "U.S. Marshals Service",
+      "abbreviation": "USMS",
+      "parent": "doj",
+      "aliases": [
+        "United States Marshals Service",
+        "Marshals Service"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doj-uspc",
+      "name": "U.S. Parole Commission",
+      "abbreviation": "USPC",
+      "parent": "doj",
+      "aliases": [
+        "Parole Commission"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "doj-ust",
+      "name": "U.S. Trustee Program",
+      "parent": "doj",
+      "aliases": [
+        "Trustee Program"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "dol",
+      "name": "Department of Labor",
+      "abbreviation": "DOL",
+      "aliases": [
+        "Labor Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dol-bls",
+      "name": "Bureau of Labor Statistics",
+      "abbreviation": "BLS",
+      "parent": "dol",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dol-ilab",
+      "name": "Bureau of International Labor Affairs",
+      "abbreviation": "ILAB",
+      "parent": "dol",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dol-ebsa",
+      "name": "Employee Benefits Security Administration",
+      "abbreviation": "EBSA",
+      "parent": "dol",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dol-eta",
+      "name": "Employment and Training Administration",
+      "abbreviation": "ETA",
+      "parent": "dol",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dol-jobcorps",
+      "name": "Job Corps",
+      "parent": "dol",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dol-msha",
+      "name": "Mine Safety and Health Administration",
+      "abbreviation": "MSHA",
+      "parent": "dol",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dol-osha",
+      "name": "Occupational Safety and Health Administration",
+      "abbreviation": "OSHA",
+      "parent": "dol",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dol-odep",
+      "name": "Office of Disability Employment Policy",
+      "abbreviation": "ODEP",
+      "parent": "dol",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dol-vets",
+      "name": "Veterans' Employment and Training Service",
+      "abbreviation": "VETS",
+      "parent": "dol",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dol-whd",
+      "name": "Wage and Hour Division",
+      "abbreviation": "WHD",
+      "parent": "dol",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dol-wb",
+      "name": "Women's Bureau",
+      "parent": "dol",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dos",
+      "name": "Department of State",
+      "abbreviation": "DOS",
+      "aliases": [
+        "State Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dos-ca",
+      "name": "Bureau of Consular Affairs",
+      "parent": "dos",
+      "aliases": [
+        "Consular Affairs, Bureau of"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "dos-usun",
+      "name": "U.S. Mission to the United Nations",
+      "abbreviation": "USUN",
+      "parent": "dos",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dos-p",
+      "name": "Under Secretary for Political Affairs",
+      "parent": "dos",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dos-r",
+      "name": "Under Secretary for Public Diplomacy and Public Affairs",
+      "parent": "dos",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dos-t",
+      "name": "Under Secretary for Arms Control and International Security",
+      "parent": "dos",
+      "aliases": [
+        "Arms Control and International Security"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "dot",
+      "name": "Department of Transportation",
+      "abbreviation": "DOT",
+      "aliases": [
+        "Transportation Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dot-bts",
+      "name": "Bureau of Transportation Statistics",
+      "abbreviation": "BTS",
+      "parent": "dot",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dot-faa",
+      "name": "Federal Aviation Administration",
+      "abbreviation": "FAA",
+      "parent": "dot",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dot-fhwa",
+      "name": "Federal Highway Administration",
+      "abbreviation": "FHWA",
+      "parent": "dot",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dot-fmcsa",
+      "name": "Federal Motor Carrier Safety Administration",
+      "abbreviation": "FMCSA",
+      "parent": "dot",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dot-fra",
+      "name": "Federal Railroad Administration",
+      "abbreviation": "FRA",
+      "parent": "dot",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dot-fta",
+      "name": "Federal Transit Administration",
+      "abbreviation": "FTA",
+      "parent": "dot",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dot-gls",
+      "name": "Great Lakes St. Lawrence Seaway Development Corporation",
+      "abbreviation": "GLS",
+      "parent": "dot",
+      "source": "federalregister.gov"
+    },
+    {
+      "id": "dot-marad",
+      "name": "Maritime Administration",
+      "abbreviation": "MARAD",
+      "parent": "dot",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dot-nhtsa",
+      "name": "National Highway Traffic Safety Administration",
+      "abbreviation": "NHTSA",
+      "parent": "dot",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dot-ost-r",
+      "name": "Office of the Assistant Secretary for Research and Technology",
+      "abbreviation": "OST-R",
+      "parent": "dot",
+      "source": "usa.gov"
+    },
+    {
+      "id": "dot-phmsa",
+      "name": "Pipeline and Hazardous Materials Safety Administration",
+      "abbreviation": "PHMSA",
+      "parent": "dot",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "treas",
+      "name": "Department of the Treasury",
+      "aliases": [
+        "Treasury Department",
+        "Treasury"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "treas-ttb",
+      "name": "Alcohol and Tobacco Tax and Trade Bureau",
+      "abbreviation": "TTB",
+      "parent": "treas",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "treas-bep",
+      "name": "Bureau of Engraving and Printing",
+      "abbreviation": "BEP",
+      "parent": "treas",
+      "source": "usa.gov"
+    },
+    {
+      "id": "treas-fiscal",
+      "name": "Bureau of the Fiscal Service",
+      "parent": "treas",
+      "aliases": [
+        "Fiscal Service"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "treas-cdfi",
+      "name": "Community Development Financial Institutions Fund",
+      "abbreviation": "CDFI Fund",
+      "parent": "treas",
+      "source": "federalregister.gov"
+    },
+    {
+      "id": "treas-cfius",
+      "name": "Committee on Foreign Investment in the United States",
+      "abbreviation": "CFIUS",
+      "parent": "treas",
+      "source": "usa.gov"
+    },
+    {
+      "id": "treas-fincen",
+      "name": "Financial Crimes Enforcement Network",
+      "abbreviation": "FinCEN",
+      "parent": "treas",
+      "source": "federalregister.gov"
+    },
+    {
+      "id": "treas-irs",
+      "name": "Internal Revenue Service",
+      "abbreviation": "IRS",
+      "parent": "treas",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "treas-occ",
+      "name": "Office of the Comptroller of the Currency",
+      "abbreviation": "OCC",
+      "parent": "treas",
+      "aliases": [
+        "Comptroller of the Currency"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "treas-ofac",
+      "name": "Office of Foreign Assets Control",
+      "abbreviation": "OFAC",
+      "parent": "treas",
+      "aliases": [
+        "Foreign Assets Control Office"
+      ],
+      "source": "federalregister.gov"
+    },
+    {
+      "id": "treas-ofr",
+      "name": "Office of Financial Research",
+      "abbreviation": "OFR",
+      "parent": "treas",
+      "aliases": [
+        "Financial Research Office"
+      ],
+      "source": "federalregister.gov"
+    },
+    {
+      "id": "treas-mint",
+      "name": "U.S. Mint",
+      "parent": "treas",
+      "aliases": [
+        "United States Mint",
+        "Mint"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "va",
+      "name": "Department of Veterans Affairs",
+      "abbreviation": "VA",
+      "aliases": [
+        "Veterans Affairs Department"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "va-nca",
+      "name": "National Cemetery Administration",
+      "abbreviation": "NCA",
+      "parent": "va",
+      "source": "usa.gov"
+    },
+    {
+      "id": "va-vba",
+      "name": "Veterans Benefits Administration",
+      "abbreviation": "VBA",
+      "parent": "va",
+      "source": "usa.gov"
+    },
+    {
+      "id": "va-vha",
+      "name": "Veterans Health Administration",
+      "abbreviation": "VHA",
+      "parent": "va",
+      "source": "usa.gov"
+    },
+    {
+      "id": "eop",
+      "name": "Executive Office of the President",
+      "abbreviation": "EOP",
+      "aliases": [
+        "White House"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "eop-cea",
+      "name": "Council of Economic Advisers",
+      "abbreviation": "CEA",
+      "parent": "eop",
+      "source": "usa.gov"
+    },
+    {
+      "id": "eop-ceq",
+      "name": "Council on Environmental Quality",
+      "abbreviation": "CEQ",
+      "parent": "eop",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "eop-nsc",
+      "name": "National Security Council",
+      "abbreviation": "NSC",
+      "parent": "eop",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "eop-nspc",
+      "name": "National Space Council",
+      "parent": "eop",
+      "source": "federalregister.gov"
+    },
+    {
+      "id": "eop-omb",
+      "name": "Office of Management and Budget",
+      "abbreviation": "OMB",
+      "parent": "eop",
+      "source": "usa.gov"
+    },
+    {
+      "id": "eop-ondcp",
+      "name": "Office of National Drug Control Policy",
+      "abbreviation": "ONDCP",
+      "parent": "eop",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "eop-ostp",
+      "name": "Office of Science and Technology Policy",
+      "abbreviation": "OSTP",
+      "parent": "eop",
+      "aliases": [
+        "Science and Technology Policy Office"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "eop-ustr",
+      "name": "Office of the U.S. Trade Representative",
+      "abbreviation": "USTR",
+      "parent": "eop",
+      "aliases": [
+        "Trade Representative",
+        "U.S. Trade Representative"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "nasa",
+      "name": "National Aeronautics and Space Administration",
+      "abbreviation": "NASA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "nsf",
+      "name": "National Science Foundation",
+      "abbreviation": "NSF",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "epa",
+      "name": "Environmental Protection Agency",
+      "abbreviation": "EPA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "sba",
+      "name": "Small Business Administration",
+      "abbreviation": "SBA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "nrc",
+      "name": "Nuclear Regulatory Commission",
+      "abbreviation": "NRC",
+      "aliases": [
+        "U.S. Nuclear Regulatory Commission"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "sec",
+      "name": "Securities and Exchange Commission",
+      "abbreviation": "SEC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "fcc",
+      "name": "Federal Communications Commission",
+      "abbreviation": "FCC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "ftc",
+      "name": "Federal Trade Commission",
+      "abbreviation": "FTC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "opm",
+      "name": "Office of Personnel Management",
+      "abbreviation": "OPM",
+      "aliases": [
+        "Personnel Management Office"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "gsa",
+      "name": "General Services Administration",
+      "abbreviation": "GSA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "nara",
+      "name": "National Archives and Records Administration",
+      "abbreviation": "NARA",
+      "aliases": [
+        "National Archives"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "si",
+      "name": "Smithsonian Institution",
+      "aliases": [
+        "Smithsonian"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "americorps",
+      "name": "AmeriCorps",
+      "aliases": [
+        "Corporation for National and Community Service",
+        "CNCS"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "arc",
+      "name": "Appalachian Regional Commission",
+      "abbreviation": "ARC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "cia",
+      "name": "Central Intelligence Agency",
+      "abbreviation": "CIA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "csb",
+      "name": "Chemical Safety and Hazard Investigation Board",
+      "abbreviation": "CSB",
+      "aliases": [
+        "U.S. Chemical Safety Board",
+        "Chemical Safety Board"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "cftc",
+      "name": "Commodity Futures Trading Commission",
+      "abbreviation": "CFTC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "cfpb",
+      "name": "Consumer Financial Protection Bureau",
+      "abbreviation": "CFPB",
+      "aliases": [
+        "Bureau of Consumer Financial Protection"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "cpsc",
+      "name": "Consumer Product Safety Commission",
+      "abbreviation": "CPSC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dnfsb",
+      "name": "Defense Nuclear Facilities Safety Board",
+      "abbreviation": "DNFSB",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "dra",
+      "name": "Delta Regional Authority",
+      "abbreviation": "DRA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "denali",
+      "name": "Denali Commission",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "eac",
+      "name": "Election Assistance Commission",
+      "abbreviation": "EAC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "eeoc",
+      "name": "Equal Employment Opportunity Commission",
+      "abbreviation": "EEOC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "exim",
+      "name": "Export-Import Bank of the United States",
+      "abbreviation": "EXIM",
+      "aliases": [
+        "Export-Import Bank"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "fca",
+      "name": "Farm Credit Administration",
+      "abbreviation": "FCA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "fdic",
+      "name": "Federal Deposit Insurance Corporation",
+      "abbreviation": "FDIC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "fec",
+      "name": "Federal Election Commission",
+      "abbreviation": "FEC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "fhfa",
+      "name": "Federal Housing Finance Agency",
+      "abbreviation": "FHFA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "flra",
+      "name": "Federal Labor Relations Authority",
+      "abbreviation": "FLRA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "fmc",
+      "name": "Federal Maritime Commission",
+      "abbreviation": "FMC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "fmcs",
+      "name": "Federal Mediation and Conciliation Service",
+      "abbreviation": "FMCS",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "frs",
+      "name": "Federal Reserve System",
+      "aliases": [
+        "Federal Reserve",
+        "the Fed"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "iaf",
+      "name": "Inter-American Foundation",
+      "abbreviation": "IAF",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "imls",
+      "name": "Institute of Museum and Library Services",
+      "abbreviation": "IMLS",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "mspb",
+      "name": "Merit Systems Protection Board",
+      "abbreviation": "MSPB",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "mcc",
+      "name": "Millennium Challenge Corporation",
+      "abbreviation": "MCC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "ncpc",
+      "name": "National Capital Planning Commission",
+      "abbreviation": "NCPC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "ncua",
+      "name": "National Credit Union Administration",
+      "abbreviation": "NCUA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "nea",
+      "name": "National Endowment for the Arts",
+      "abbreviation": "NEA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "neh",
+      "name": "National Endowment for the Humanities",
+      "abbreviation": "NEH",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "nlrb",
+      "name": "National Labor Relations Board",
+      "abbreviation": "NLRB",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "ntsb",
+      "name": "National Transportation Safety Board",
+      "abbreviation": "NTSB",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "nbrc",
+      "name": "Northern Border Regional Commission",
+      "abbreviation": "NBRC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "odni",
+      "name": "Office of the Director of National Intelligence",
+      "abbreviation": "ODNI",
+      "aliases": [
+        "Director of National Intelligence, Office of"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "oge",
+      "name": "Office of Government Ethics",
+      "abbreviation": "OGE",
+      "aliases": [
+        "Government Ethics Office"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "osc",
+      "name": "Office of Special Counsel",
+      "abbreviation": "OSC",
+      "source": "usa.gov"
+    },
+    {
+      "id": "peace",
+      "name": "Peace Corps",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "pclob",
+      "name": "Privacy and Civil Liberties Oversight Board",
+      "abbreviation": "PCLOB",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "rrb",
+      "name": "Railroad Retirement Board",
+      "abbreviation": "RRB",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "sss",
+      "name": "Selective Service System",
+      "abbreviation": "SSS",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "ssa",
+      "name": "Social Security Administration",
+      "abbreviation": "SSA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "stb",
+      "name": "Surface Transportation Board",
+      "abbreviation": "STB",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "tva",
+      "name": "Tennessee Valley Authority",
+      "abbreviation": "TVA",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usagm",
+      "name": "U.S. Agency for Global Media",
+      "abbreviation": "USAGM",
+      "aliases": [
+        "Agency for Global Media",
+        "Voice of America"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usadf",
+      "name": "U.S. African Development Foundation",
+      "abbreviation": "USADF",
+      "aliases": [
+        "United States African Development Foundation",
+        "African Development Foundation"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usccr",
+      "name": "U.S. Commission on Civil Rights",
+      "abbreviation": "USCCR",
+      "aliases": [
+        "Commission on Civil Rights"
+      ],
+      "source": "usa.gov"
+    },
+    {
+      "id": "dfc",
+      "name": "U.S. International Development Finance Corporation",
+      "abbreviation": "DFC",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usitc",
+      "name": "U.S. International Trade Commission",
+      "abbreviation": "USITC",
+      "aliases": [
+        "International Trade Commission"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usip",
+      "name": "United States Institute of Peace",
+      "abbreviation": "USIP",
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "usps",
+      "name": "U.S. Postal Service",
+      "abbreviation": "USPS",
+      "aliases": [
+        "Postal Service"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "ustda",
+      "name": "U.S. Trade and Development Agency",
+      "abbreviation": "USTDA",
+      "aliases": [
+        "Trade and Development Agency"
+      ],
+      "source": "usa.gov + federalregister.gov"
+    },
+    {
+      "id": "wilson",
+      "name": "Woodrow Wilson International Center for Scholars",
+      "aliases": [
+        "Wilson Center"
+      ],
+      "source": "usa.gov"
+    }
+  ],
+  "legislative": [
+    {
+      "id": "senate-member",
+      "name": "Senate member office",
+      "needsName": true,
+      "aliases": [
+        "senator",
+        "U.S. Senate"
+      ]
+    },
+    {
+      "id": "house-member",
+      "name": "House member office",
+      "needsName": true,
+      "aliases": [
+        "representative",
+        "congressman",
+        "congresswoman",
+        "U.S. House of Representatives"
+      ]
+    },
+    {
+      "id": "senate-committee",
+      "name": "Senate committee",
+      "needsName": true
+    },
+    {
+      "id": "house-committee",
+      "name": "House committee",
+      "needsName": true
+    },
+    {
+      "id": "joint-committee",
+      "name": "Joint committee",
+      "needsName": true
+    },
+    {
+      "id": "gao",
+      "name": "Government Accountability Office",
+      "abbreviation": "GAO"
+    },
+    {
+      "id": "cbo",
+      "name": "Congressional Budget Office",
+      "abbreviation": "CBO"
+    },
+    {
+      "id": "crs",
+      "name": "Congressional Research Service",
+      "abbreviation": "CRS"
+    },
+    {
+      "id": "loc",
+      "name": "Library of Congress",
+      "abbreviation": "LOC"
+    },
+    {
+      "id": "gpo",
+      "name": "Government Publishing Office",
+      "abbreviation": "GPO"
+    },
+    {
+      "id": "aoc",
+      "name": "Architect of the Capitol",
+      "abbreviation": "AOC"
+    }
+  ],
+  "states": [
+    {
+      "id": "AL",
+      "name": "Alabama"
+    },
+    {
+      "id": "AK",
+      "name": "Alaska"
+    },
+    {
+      "id": "AZ",
+      "name": "Arizona"
+    },
+    {
+      "id": "AR",
+      "name": "Arkansas"
+    },
+    {
+      "id": "CA",
+      "name": "California"
+    },
+    {
+      "id": "CO",
+      "name": "Colorado"
+    },
+    {
+      "id": "CT",
+      "name": "Connecticut"
+    },
+    {
+      "id": "DE",
+      "name": "Delaware"
+    },
+    {
+      "id": "FL",
+      "name": "Florida"
+    },
+    {
+      "id": "GA",
+      "name": "Georgia"
+    },
+    {
+      "id": "HI",
+      "name": "Hawaii"
+    },
+    {
+      "id": "ID",
+      "name": "Idaho"
+    },
+    {
+      "id": "IL",
+      "name": "Illinois"
+    },
+    {
+      "id": "IN",
+      "name": "Indiana"
+    },
+    {
+      "id": "IA",
+      "name": "Iowa"
+    },
+    {
+      "id": "KS",
+      "name": "Kansas"
+    },
+    {
+      "id": "KY",
+      "name": "Kentucky"
+    },
+    {
+      "id": "LA",
+      "name": "Louisiana"
+    },
+    {
+      "id": "ME",
+      "name": "Maine"
+    },
+    {
+      "id": "MD",
+      "name": "Maryland"
+    },
+    {
+      "id": "MA",
+      "name": "Massachusetts"
+    },
+    {
+      "id": "MI",
+      "name": "Michigan"
+    },
+    {
+      "id": "MN",
+      "name": "Minnesota"
+    },
+    {
+      "id": "MS",
+      "name": "Mississippi"
+    },
+    {
+      "id": "MO",
+      "name": "Missouri"
+    },
+    {
+      "id": "MT",
+      "name": "Montana"
+    },
+    {
+      "id": "NE",
+      "name": "Nebraska"
+    },
+    {
+      "id": "NV",
+      "name": "Nevada"
+    },
+    {
+      "id": "NH",
+      "name": "New Hampshire"
+    },
+    {
+      "id": "NJ",
+      "name": "New Jersey"
+    },
+    {
+      "id": "NM",
+      "name": "New Mexico"
+    },
+    {
+      "id": "NY",
+      "name": "New York"
+    },
+    {
+      "id": "NC",
+      "name": "North Carolina"
+    },
+    {
+      "id": "ND",
+      "name": "North Dakota"
+    },
+    {
+      "id": "OH",
+      "name": "Ohio"
+    },
+    {
+      "id": "OK",
+      "name": "Oklahoma"
+    },
+    {
+      "id": "OR",
+      "name": "Oregon"
+    },
+    {
+      "id": "PA",
+      "name": "Pennsylvania"
+    },
+    {
+      "id": "RI",
+      "name": "Rhode Island"
+    },
+    {
+      "id": "SC",
+      "name": "South Carolina"
+    },
+    {
+      "id": "SD",
+      "name": "South Dakota"
+    },
+    {
+      "id": "TN",
+      "name": "Tennessee"
+    },
+    {
+      "id": "TX",
+      "name": "Texas"
+    },
+    {
+      "id": "UT",
+      "name": "Utah"
+    },
+    {
+      "id": "VT",
+      "name": "Vermont"
+    },
+    {
+      "id": "VA",
+      "name": "Virginia"
+    },
+    {
+      "id": "WA",
+      "name": "Washington"
+    },
+    {
+      "id": "WV",
+      "name": "West Virginia"
+    },
+    {
+      "id": "WI",
+      "name": "Wisconsin"
+    },
+    {
+      "id": "WY",
+      "name": "Wyoming"
+    },
+    {
+      "id": "DC",
+      "name": "District of Columbia"
+    },
+    {
+      "id": "AS",
+      "name": "American Samoa"
+    },
+    {
+      "id": "GU",
+      "name": "Guam"
+    },
+    {
+      "id": "MP",
+      "name": "Northern Mariana Islands"
+    },
+    {
+      "id": "PR",
+      "name": "Puerto Rico"
+    },
+    {
+      "id": "VI",
+      "name": "U.S. Virgin Islands"
+    }
+  ],
+  "countries": [
+    {
+      "id": "afghanistan",
+      "name": "Afghanistan"
+    },
+    {
+      "id": "albania",
+      "name": "Albania"
+    },
+    {
+      "id": "algeria",
+      "name": "Algeria"
+    },
+    {
+      "id": "andorra",
+      "name": "Andorra"
+    },
+    {
+      "id": "angola",
+      "name": "Angola"
+    },
+    {
+      "id": "antigua-and-barbuda",
+      "name": "Antigua and Barbuda"
+    },
+    {
+      "id": "argentina",
+      "name": "Argentina"
+    },
+    {
+      "id": "armenia",
+      "name": "Armenia"
+    },
+    {
+      "id": "australia",
+      "name": "Australia"
+    },
+    {
+      "id": "austria",
+      "name": "Austria"
+    },
+    {
+      "id": "azerbaijan",
+      "name": "Azerbaijan"
+    },
+    {
+      "id": "bahamas",
+      "name": "Bahamas"
+    },
+    {
+      "id": "bahrain",
+      "name": "Bahrain"
+    },
+    {
+      "id": "bangladesh",
+      "name": "Bangladesh"
+    },
+    {
+      "id": "barbados",
+      "name": "Barbados"
+    },
+    {
+      "id": "belarus",
+      "name": "Belarus"
+    },
+    {
+      "id": "belgium",
+      "name": "Belgium"
+    },
+    {
+      "id": "belize",
+      "name": "Belize"
+    },
+    {
+      "id": "benin",
+      "name": "Benin"
+    },
+    {
+      "id": "bhutan",
+      "name": "Bhutan"
+    },
+    {
+      "id": "bolivia",
+      "name": "Bolivia"
+    },
+    {
+      "id": "bosnia-and-herzegovina",
+      "name": "Bosnia and Herzegovina"
+    },
+    {
+      "id": "botswana",
+      "name": "Botswana"
+    },
+    {
+      "id": "brazil",
+      "name": "Brazil"
+    },
+    {
+      "id": "brunei",
+      "name": "Brunei"
+    },
+    {
+      "id": "bulgaria",
+      "name": "Bulgaria"
+    },
+    {
+      "id": "burkina-faso",
+      "name": "Burkina Faso"
+    },
+    {
+      "id": "burundi",
+      "name": "Burundi"
+    },
+    {
+      "id": "cabo-verde",
+      "name": "Cabo Verde",
+      "aliases": [
+        "Cape Verde"
+      ]
+    },
+    {
+      "id": "cambodia",
+      "name": "Cambodia"
+    },
+    {
+      "id": "cameroon",
+      "name": "Cameroon"
+    },
+    {
+      "id": "canada",
+      "name": "Canada"
+    },
+    {
+      "id": "central-african-republic",
+      "name": "Central African Republic"
+    },
+    {
+      "id": "chad",
+      "name": "Chad"
+    },
+    {
+      "id": "chile",
+      "name": "Chile"
+    },
+    {
+      "id": "china",
+      "name": "China"
+    },
+    {
+      "id": "colombia",
+      "name": "Colombia"
+    },
+    {
+      "id": "comoros",
+      "name": "Comoros"
+    },
+    {
+      "id": "congo-democratic-republic-of-the",
+      "name": "Congo, Democratic Republic of the",
+      "aliases": [
+        "DRC"
+      ]
+    },
+    {
+      "id": "congo-republic-of-the",
+      "name": "Congo, Republic of the"
+    },
+    {
+      "id": "costa-rica",
+      "name": "Costa Rica"
+    },
+    {
+      "id": "cote-d-ivoire",
+      "name": "Côte d'Ivoire",
+      "aliases": [
+        "Ivory Coast"
+      ]
+    },
+    {
+      "id": "croatia",
+      "name": "Croatia"
+    },
+    {
+      "id": "cuba",
+      "name": "Cuba"
+    },
+    {
+      "id": "cyprus",
+      "name": "Cyprus"
+    },
+    {
+      "id": "czechia",
+      "name": "Czechia",
+      "aliases": [
+        "Czech Republic"
+      ]
+    },
+    {
+      "id": "denmark",
+      "name": "Denmark"
+    },
+    {
+      "id": "djibouti",
+      "name": "Djibouti"
+    },
+    {
+      "id": "dominica",
+      "name": "Dominica"
+    },
+    {
+      "id": "dominican-republic",
+      "name": "Dominican Republic"
+    },
+    {
+      "id": "ecuador",
+      "name": "Ecuador"
+    },
+    {
+      "id": "egypt",
+      "name": "Egypt"
+    },
+    {
+      "id": "el-salvador",
+      "name": "El Salvador"
+    },
+    {
+      "id": "equatorial-guinea",
+      "name": "Equatorial Guinea"
+    },
+    {
+      "id": "eritrea",
+      "name": "Eritrea"
+    },
+    {
+      "id": "estonia",
+      "name": "Estonia"
+    },
+    {
+      "id": "eswatini",
+      "name": "Eswatini",
+      "aliases": [
+        "Swaziland"
+      ]
+    },
+    {
+      "id": "ethiopia",
+      "name": "Ethiopia"
+    },
+    {
+      "id": "fiji",
+      "name": "Fiji"
+    },
+    {
+      "id": "finland",
+      "name": "Finland"
+    },
+    {
+      "id": "france",
+      "name": "France"
+    },
+    {
+      "id": "gabon",
+      "name": "Gabon"
+    },
+    {
+      "id": "gambia",
+      "name": "Gambia"
+    },
+    {
+      "id": "georgia",
+      "name": "Georgia"
+    },
+    {
+      "id": "germany",
+      "name": "Germany"
+    },
+    {
+      "id": "ghana",
+      "name": "Ghana"
+    },
+    {
+      "id": "greece",
+      "name": "Greece"
+    },
+    {
+      "id": "grenada",
+      "name": "Grenada"
+    },
+    {
+      "id": "guatemala",
+      "name": "Guatemala"
+    },
+    {
+      "id": "guinea",
+      "name": "Guinea"
+    },
+    {
+      "id": "guinea-bissau",
+      "name": "Guinea-Bissau"
+    },
+    {
+      "id": "guyana",
+      "name": "Guyana"
+    },
+    {
+      "id": "haiti",
+      "name": "Haiti"
+    },
+    {
+      "id": "holy-see",
+      "name": "Holy See",
+      "aliases": [
+        "Vatican"
+      ]
+    },
+    {
+      "id": "honduras",
+      "name": "Honduras"
+    },
+    {
+      "id": "hungary",
+      "name": "Hungary"
+    },
+    {
+      "id": "iceland",
+      "name": "Iceland"
+    },
+    {
+      "id": "india",
+      "name": "India"
+    },
+    {
+      "id": "indonesia",
+      "name": "Indonesia"
+    },
+    {
+      "id": "iran",
+      "name": "Iran"
+    },
+    {
+      "id": "iraq",
+      "name": "Iraq"
+    },
+    {
+      "id": "ireland",
+      "name": "Ireland"
+    },
+    {
+      "id": "israel",
+      "name": "Israel"
+    },
+    {
+      "id": "italy",
+      "name": "Italy"
+    },
+    {
+      "id": "jamaica",
+      "name": "Jamaica"
+    },
+    {
+      "id": "japan",
+      "name": "Japan"
+    },
+    {
+      "id": "jordan",
+      "name": "Jordan"
+    },
+    {
+      "id": "kazakhstan",
+      "name": "Kazakhstan"
+    },
+    {
+      "id": "kenya",
+      "name": "Kenya"
+    },
+    {
+      "id": "kiribati",
+      "name": "Kiribati"
+    },
+    {
+      "id": "korea-north",
+      "name": "Korea, North",
+      "aliases": [
+        "North Korea"
+      ]
+    },
+    {
+      "id": "korea-south",
+      "name": "Korea, South",
+      "aliases": [
+        "South Korea",
+        "Republic of Korea"
+      ]
+    },
+    {
+      "id": "kosovo",
+      "name": "Kosovo"
+    },
+    {
+      "id": "kuwait",
+      "name": "Kuwait"
+    },
+    {
+      "id": "kyrgyzstan",
+      "name": "Kyrgyzstan"
+    },
+    {
+      "id": "laos",
+      "name": "Laos"
+    },
+    {
+      "id": "latvia",
+      "name": "Latvia"
+    },
+    {
+      "id": "lebanon",
+      "name": "Lebanon"
+    },
+    {
+      "id": "lesotho",
+      "name": "Lesotho"
+    },
+    {
+      "id": "liberia",
+      "name": "Liberia"
+    },
+    {
+      "id": "libya",
+      "name": "Libya"
+    },
+    {
+      "id": "liechtenstein",
+      "name": "Liechtenstein"
+    },
+    {
+      "id": "lithuania",
+      "name": "Lithuania"
+    },
+    {
+      "id": "luxembourg",
+      "name": "Luxembourg"
+    },
+    {
+      "id": "madagascar",
+      "name": "Madagascar"
+    },
+    {
+      "id": "malawi",
+      "name": "Malawi"
+    },
+    {
+      "id": "malaysia",
+      "name": "Malaysia"
+    },
+    {
+      "id": "maldives",
+      "name": "Maldives"
+    },
+    {
+      "id": "mali",
+      "name": "Mali"
+    },
+    {
+      "id": "malta",
+      "name": "Malta"
+    },
+    {
+      "id": "marshall-islands",
+      "name": "Marshall Islands"
+    },
+    {
+      "id": "mauritania",
+      "name": "Mauritania"
+    },
+    {
+      "id": "mauritius",
+      "name": "Mauritius"
+    },
+    {
+      "id": "mexico",
+      "name": "Mexico"
+    },
+    {
+      "id": "micronesia",
+      "name": "Micronesia"
+    },
+    {
+      "id": "moldova",
+      "name": "Moldova"
+    },
+    {
+      "id": "monaco",
+      "name": "Monaco"
+    },
+    {
+      "id": "mongolia",
+      "name": "Mongolia"
+    },
+    {
+      "id": "montenegro",
+      "name": "Montenegro"
+    },
+    {
+      "id": "morocco",
+      "name": "Morocco"
+    },
+    {
+      "id": "mozambique",
+      "name": "Mozambique"
+    },
+    {
+      "id": "myanmar",
+      "name": "Myanmar",
+      "aliases": [
+        "Burma"
+      ]
+    },
+    {
+      "id": "namibia",
+      "name": "Namibia"
+    },
+    {
+      "id": "nauru",
+      "name": "Nauru"
+    },
+    {
+      "id": "nepal",
+      "name": "Nepal"
+    },
+    {
+      "id": "netherlands",
+      "name": "Netherlands",
+      "aliases": [
+        "Holland"
+      ]
+    },
+    {
+      "id": "new-zealand",
+      "name": "New Zealand"
+    },
+    {
+      "id": "nicaragua",
+      "name": "Nicaragua"
+    },
+    {
+      "id": "niger",
+      "name": "Niger"
+    },
+    {
+      "id": "nigeria",
+      "name": "Nigeria"
+    },
+    {
+      "id": "north-macedonia",
+      "name": "North Macedonia",
+      "aliases": [
+        "Macedonia"
+      ]
+    },
+    {
+      "id": "norway",
+      "name": "Norway"
+    },
+    {
+      "id": "oman",
+      "name": "Oman"
+    },
+    {
+      "id": "pakistan",
+      "name": "Pakistan"
+    },
+    {
+      "id": "palau",
+      "name": "Palau"
+    },
+    {
+      "id": "palestinian-territories",
+      "name": "Palestinian Territories"
+    },
+    {
+      "id": "panama",
+      "name": "Panama"
+    },
+    {
+      "id": "papua-new-guinea",
+      "name": "Papua New Guinea"
+    },
+    {
+      "id": "paraguay",
+      "name": "Paraguay"
+    },
+    {
+      "id": "peru",
+      "name": "Peru"
+    },
+    {
+      "id": "philippines",
+      "name": "Philippines"
+    },
+    {
+      "id": "poland",
+      "name": "Poland"
+    },
+    {
+      "id": "portugal",
+      "name": "Portugal"
+    },
+    {
+      "id": "qatar",
+      "name": "Qatar"
+    },
+    {
+      "id": "romania",
+      "name": "Romania"
+    },
+    {
+      "id": "russia",
+      "name": "Russia"
+    },
+    {
+      "id": "rwanda",
+      "name": "Rwanda"
+    },
+    {
+      "id": "saint-kitts-and-nevis",
+      "name": "Saint Kitts and Nevis"
+    },
+    {
+      "id": "saint-lucia",
+      "name": "Saint Lucia"
+    },
+    {
+      "id": "saint-vincent-and-the-grenadines",
+      "name": "Saint Vincent and the Grenadines"
+    },
+    {
+      "id": "samoa",
+      "name": "Samoa"
+    },
+    {
+      "id": "san-marino",
+      "name": "San Marino"
+    },
+    {
+      "id": "sao-tome-and-principe",
+      "name": "São Tomé and Príncipe"
+    },
+    {
+      "id": "saudi-arabia",
+      "name": "Saudi Arabia"
+    },
+    {
+      "id": "senegal",
+      "name": "Senegal"
+    },
+    {
+      "id": "serbia",
+      "name": "Serbia"
+    },
+    {
+      "id": "seychelles",
+      "name": "Seychelles"
+    },
+    {
+      "id": "sierra-leone",
+      "name": "Sierra Leone"
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore"
+    },
+    {
+      "id": "slovakia",
+      "name": "Slovakia"
+    },
+    {
+      "id": "slovenia",
+      "name": "Slovenia"
+    },
+    {
+      "id": "solomon-islands",
+      "name": "Solomon Islands"
+    },
+    {
+      "id": "somalia",
+      "name": "Somalia"
+    },
+    {
+      "id": "south-africa",
+      "name": "South Africa"
+    },
+    {
+      "id": "south-sudan",
+      "name": "South Sudan"
+    },
+    {
+      "id": "spain",
+      "name": "Spain"
+    },
+    {
+      "id": "sri-lanka",
+      "name": "Sri Lanka"
+    },
+    {
+      "id": "sudan",
+      "name": "Sudan"
+    },
+    {
+      "id": "suriname",
+      "name": "Suriname"
+    },
+    {
+      "id": "sweden",
+      "name": "Sweden"
+    },
+    {
+      "id": "switzerland",
+      "name": "Switzerland"
+    },
+    {
+      "id": "syria",
+      "name": "Syria"
+    },
+    {
+      "id": "taiwan",
+      "name": "Taiwan"
+    },
+    {
+      "id": "tajikistan",
+      "name": "Tajikistan"
+    },
+    {
+      "id": "tanzania",
+      "name": "Tanzania"
+    },
+    {
+      "id": "thailand",
+      "name": "Thailand"
+    },
+    {
+      "id": "timor-leste",
+      "name": "Timor-Leste",
+      "aliases": [
+        "East Timor"
+      ]
+    },
+    {
+      "id": "togo",
+      "name": "Togo"
+    },
+    {
+      "id": "tonga",
+      "name": "Tonga"
+    },
+    {
+      "id": "trinidad-and-tobago",
+      "name": "Trinidad and Tobago"
+    },
+    {
+      "id": "tunisia",
+      "name": "Tunisia"
+    },
+    {
+      "id": "turkiye",
+      "name": "Türkiye",
+      "aliases": [
+        "Turkey"
+      ]
+    },
+    {
+      "id": "turkmenistan",
+      "name": "Turkmenistan"
+    },
+    {
+      "id": "tuvalu",
+      "name": "Tuvalu"
+    },
+    {
+      "id": "uganda",
+      "name": "Uganda"
+    },
+    {
+      "id": "ukraine",
+      "name": "Ukraine"
+    },
+    {
+      "id": "united-arab-emirates",
+      "name": "United Arab Emirates",
+      "aliases": [
+        "UAE"
+      ]
+    },
+    {
+      "id": "united-kingdom",
+      "name": "United Kingdom",
+      "aliases": [
+        "UK",
+        "Britain",
+        "Great Britain"
+      ]
+    },
+    {
+      "id": "uruguay",
+      "name": "Uruguay"
+    },
+    {
+      "id": "uzbekistan",
+      "name": "Uzbekistan"
+    },
+    {
+      "id": "vanuatu",
+      "name": "Vanuatu"
+    },
+    {
+      "id": "venezuela",
+      "name": "Venezuela"
+    },
+    {
+      "id": "vietnam",
+      "name": "Vietnam"
+    },
+    {
+      "id": "yemen",
+      "name": "Yemen"
+    },
+    {
+      "id": "zambia",
+      "name": "Zambia"
+    },
+    {
+      "id": "zimbabwe",
+      "name": "Zimbabwe"
+    }
+  ],
+  "internationalOrganizations": [
+    {
+      "id": "un",
+      "name": "United Nations",
+      "abbreviation": "UN"
+    },
+    {
+      "id": "world-bank",
+      "name": "World Bank Group",
+      "abbreviation": "WBG",
+      "aliases": [
+        "World Bank",
+        "IBRD",
+        "International Bank for Reconstruction and Development"
+      ]
+    },
+    {
+      "id": "ifc",
+      "name": "International Finance Corporation",
+      "abbreviation": "IFC"
+    },
+    {
+      "id": "imf",
+      "name": "International Monetary Fund",
+      "abbreviation": "IMF"
+    },
+    {
+      "id": "oas",
+      "name": "Organization of American States",
+      "abbreviation": "OAS"
+    },
+    {
+      "id": "idb",
+      "name": "Inter-American Development Bank",
+      "abbreviation": "IDB",
+      "aliases": [
+        "IADB"
+      ]
+    },
+    {
+      "id": "paho",
+      "name": "Pan American Health Organization",
+      "abbreviation": "PAHO"
+    },
+    {
+      "id": "iica",
+      "name": "Inter-American Institute for Cooperation on Agriculture",
+      "abbreviation": "IICA"
+    },
+    {
+      "id": "nato",
+      "name": "North Atlantic Treaty Organization",
+      "abbreviation": "NATO"
+    },
+    {
+      "id": "oecd",
+      "name": "Organisation for Economic Co-operation and Development",
+      "abbreviation": "OECD",
+      "aliases": [
+        "Organization for Economic Cooperation and Development"
+      ]
+    },
+    {
+      "id": "eu",
+      "name": "European Union",
+      "abbreviation": "EU",
+      "aliases": [
+        "Delegation of the European Union"
+      ]
+    },
+    {
+      "id": "esa",
+      "name": "European Space Agency",
+      "abbreviation": "ESA"
+    },
+    {
+      "id": "who",
+      "name": "World Health Organization",
+      "abbreviation": "WHO"
+    },
+    {
+      "id": "wto",
+      "name": "World Trade Organization",
+      "abbreviation": "WTO"
+    },
+    {
+      "id": "iaea",
+      "name": "International Atomic Energy Agency",
+      "abbreviation": "IAEA"
+    },
+    {
+      "id": "iea",
+      "name": "International Energy Agency",
+      "abbreviation": "IEA"
+    },
+    {
+      "id": "unesco",
+      "name": "United Nations Educational, Scientific and Cultural Organization",
+      "abbreviation": "UNESCO"
+    },
+    {
+      "id": "undp",
+      "name": "United Nations Development Programme",
+      "abbreviation": "UNDP"
+    },
+    {
+      "id": "unicef",
+      "name": "United Nations Children's Fund",
+      "abbreviation": "UNICEF"
+    },
+    {
+      "id": "fao",
+      "name": "Food and Agriculture Organization of the United Nations",
+      "abbreviation": "FAO"
+    },
+    {
+      "id": "wfp",
+      "name": "World Food Programme",
+      "abbreviation": "WFP"
+    },
+    {
+      "id": "ifad",
+      "name": "International Fund for Agricultural Development",
+      "abbreviation": "IFAD"
+    },
+    {
+      "id": "ilo",
+      "name": "International Labour Organization",
+      "abbreviation": "ILO",
+      "aliases": [
+        "International Labor Organization"
+      ]
+    },
+    {
+      "id": "itu",
+      "name": "International Telecommunication Union",
+      "abbreviation": "ITU"
+    },
+    {
+      "id": "wipo",
+      "name": "World Intellectual Property Organization",
+      "abbreviation": "WIPO"
+    },
+    {
+      "id": "wmo",
+      "name": "World Meteorological Organization",
+      "abbreviation": "WMO"
+    },
+    {
+      "id": "adb",
+      "name": "Asian Development Bank",
+      "abbreviation": "ADB"
+    },
+    {
+      "id": "afdb",
+      "name": "African Development Bank",
+      "abbreviation": "AfDB"
+    }
+  ]
+}

@@ -39,6 +39,11 @@
     <div class="flash-stack" id="flash" role="status" aria-live="polite"></div>
     <noscript><div class="card"><p><strong>The admin page needs JavaScript.</strong></p></div></noscript>
 
+    <nav class="tabs" id="admin-tabs" aria-label="Admin sections" hidden>
+      <a href="#/" data-tab="list">Submissions</a>
+      <a href="#/routing" data-tab="routing">Routing rules</a>
+    </nav>
+
     <!-- ========================================================= Login view -->
     <section id="login-view" class="login-shell" hidden aria-labelledby="login-title">
       <form class="card login-card" id="login-form" novalidate>
@@ -74,12 +79,18 @@
         </div>
       </div>
 
-      <ul class="summary" id="summary" aria-label="Submission counts by status"></ul>
+      <div class="overview">
+        <ul class="summary" id="summary" aria-label="Submission counts by status"></ul>
+        <section class="card top-agencies" id="top-agencies" aria-labelledby="top-agencies-title">
+          <h2 id="top-agencies-title">Top agencies</h2>
+          <div id="top-agencies-list"></div>
+        </section>
+      </div>
 
       <form class="filters card" id="filters" role="search" aria-label="Filter submissions">
         <div class="filters__field filters__field--search">
           <label for="f-q">Search</label>
-          <input class="input" type="search" id="f-q" name="q" placeholder="Name, email, or organization" autocomplete="off">
+          <input class="input" type="search" id="f-q" name="q" placeholder="Name, email, organization, or agency" autocomplete="off">
         </div>
         <div class="filters__field">
           <label for="f-status">Status</label>
@@ -88,6 +99,20 @@
         <div class="filters__field">
           <label for="f-affiliation">Affiliation</label>
           <select class="input" id="f-affiliation" name="affiliation"><option value="">All affiliations</option></select>
+        </div>
+        <div class="filters__field">
+          <label for="f-orgtype">Organization type</label>
+          <select class="input" id="f-orgtype" name="orgType"><option value="">All types</option></select>
+        </div>
+        <div class="filters__field filters__field--agency">
+          <label for="f-agency">Agency</label>
+          <div class="combo" data-combo="agency">
+            <input class="input combo__input" type="text" id="f-agency" placeholder="All agencies">
+            <button class="combo__toggle" type="button" tabindex="-1" aria-label="Show all agencies" aria-controls="f-agency-listbox"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <ul class="combo__list" id="f-agency-listbox" role="listbox" aria-label="Agency" hidden></ul>
+            <p class="visually-hidden" id="f-agency-status" aria-live="polite"></p>
+            <input type="hidden" name="agency">
+          </div>
         </div>
         <div class="filters__field">
           <label for="f-from">From</label>
@@ -105,6 +130,9 @@
       <p class="results-count" id="results-count" role="status" aria-live="polite"></p>
       <div id="table-container"></div>
     </section>
+
+    <!-- ======================================================= Routing view -->
+    <section id="routing-view" hidden aria-labelledby="routing-title"></section>
 
     <!-- ======================================================== Detail view -->
     <section id="detail-view" hidden aria-labelledby="detail-title"></section>
@@ -130,6 +158,9 @@
   </dialog>
 
   <script src="js/common.js"></script>
+  <script src="js/agency-data.js"></script>
+  <script src="js/combobox.js"></script>
+  <script src="js/routing.js"></script>
   <script src="js/seed-data.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/auth.js"></script>
